@@ -20,8 +20,8 @@ jobs:
 
       - name: Create and push tag
         env:
-          GITHUB_TOKEN: ${{ secrets.TOKEN_GITHUB }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG_NAME="${{ github.event.pull_request.title }}"
-          git tag "$TAG_NAME"
-          git push origin "$TAG_NAME"
+          git tag -f "$TAG_NAME"
+          git push origin "$TAG_NAME" --force
